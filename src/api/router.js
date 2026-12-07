@@ -8,6 +8,7 @@ import { pagerDutyStub } from '~/src/api/pagerduty'
 import { secretsApiGatewayStub } from '~/src/api/secrets'
 import { grafanaPlaygroundsApiGatewayStub } from '~/src/api/grafana-playgrounds'
 import { slackApiGatewayStub } from '~/src/api/slack'
+import { monoLambdaApiGatewayStub } from '~/src/api/lambda/monolambda/api/routes'
 
 const router = {
   plugin: {
@@ -23,7 +24,8 @@ const router = {
         pagerDutyStub,
         secretsApiGatewayStub,
         grafanaPlaygroundsApiGatewayStub,
-        slackApiGatewayStub
+        slackApiGatewayStub,
+        monoLambdaApiGatewayStub
       ])
     }
   }
