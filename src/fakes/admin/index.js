@@ -1,0 +1,62 @@
+import { triggerEcrPush } from '~/src/fakes/admin/trigger-ecr-push'
+import { oidcSessionController } from '~/src/fakes/admin/oidc-session-controller'
+import { dataController } from '~/src/fakes/admin/data-controller'
+import { triggerWorkflow } from '~/src/fakes/admin/trigger-workflow.js'
+import { getSlackMessages, resetSlack } from '~/src/fakes/admin/slack-admin'
+import { monoLambdaPlatformState } from '~/src/fakes/admin/mono-lambda-platform-state'
+import { updatePlaygroundDashboard } from '~/src/fakes/admin/grafana-controller'
+
+const adminStub = {
+  plugin: {
+    name: 'adminStub',
+    register: async (server) => {
+      server.route([
+        {
+          method: 'POST',
+          path: '/_admin/trigger-ecr-push/{repo}/{tag}',
+          options: { id: 'admin.trigger-ecr' },
+          ...triggerEcrPush
+        },
+        {
+          method: 'GET',
+          path: '/_admin/oidc/sessions',
+          options: { id: 'admin.sessions' },
+          ...oidcSessionController
+        },
+        {
+          method: 'GET',
+          path: '/_admin/data',
+          options: { id: 'admin.data' },
+          ...dataController
+        },
+        {
+          method: 'GET',
+          path: '/_admin/trigger/{workflow}',
+          ...triggerWorkflow
+        },
+        {
+          method: 'GET',
+          path: '/_admin/lambda/mono-lambda/state',
+          ...monoLambdaPlatformState
+        },
+        {
+          method: 'GET',
+          path: '/_admin/slack',
+          ...getSlackMessages
+        },
+        {
+          method: 'DELETE',
+          path: '/_admin/slack',
+          ...resetSlack
+        },
+        {
+          method: 'POST',
+          path: '/_admin/grafana/playground/dashboard/{service}/{uid}',
+          ...updatePlaygroundDashboard
+        }
+      ])
+    }
+  }
+}
+
+export { adminStub }

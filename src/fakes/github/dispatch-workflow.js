@@ -1,0 +1,105 @@
+import { config } from '~/src/config'
+import { promoteAlertWorkflow } from '~/src/fakes/github/workflows/promote-advanced-alert'
+import { promoteDashboardWorkflow } from '~/src/fakes/github/workflows/promote-custom-dashboard'
+
+import { deploySnow } from '~/src/fakes/github/workflows/deploy-snow'
+import { createRepository } from '~/src/fakes/github/workflows/create-repository'
+import { genericCdpCliWorkflow } from '~/src/fakes/github/workflows/generic-cdp-cli-workflow'
+import { createService } from '~/src/fakes/github/workflows/create-service'
+
+const dispatchWorkflow = {
+  handler: async (request, h) => {
+    const workflowRepo = request.params.repo
+
+    let dispatchResponse = {
+      workflow_run_id: Date.now(),
+      run_url: `https://api.github.com/repos/DEFRA/${workflowRepo}/actions/runs/1`,
+      html_url: `https://github.com/DEFRA/${workflowRepo}/actions/runs/1`
+    }
+
+    switch (workflowRepo) {
+      case 'cdp-tenant-config':
+        dispatchResponse = await handleCdpTenantConfigWorkflows(request)
+        break
+      case 'cdp-create-workflows':
+        await handleCdpCreateWorkflows(request)
+        break
+      case 'cdp-grafana-svc':
+        await handleGrafanaWorkflows(request)
+        break
+      case 'cdp-deployments-snow':
+        dispatchResponse = await handleSnowDeploymentWorkflow(request)
+        break
+      default:
+        return h
+          .response({ message: `unknown workflow ${workflowRepo}` })
+          .code(400)
+    }
+
+    return h.response(dispatchResponse).code(200)
+  }
+}
+
+const handleCdpTenantConfigWorkflows = async (request) => {
+  const workflowFile = request.params.workflow
+  const workflowRunId = config.get('workflowRunId') ?? Date.now()
+  const workflowResponse = {
+    workflow_run_id: workflowRunId,
+    run_url: `https://api.github.com/repos/DEFRA/cdp-tenant-config/actions/runs/${workflowRunId}`,
+    html_url: `https://github.com/DEFRA/cdp-tenant-config/actions/runs/${workflowRunId}`
+  }
+
+  switch (workflowFile) {
+    case 'create-service.yml':
+      await createService(request)
+      break
+    case 'remove-service.yml':
+      // TODO: stub decommissioning
+      break
+    case 'generic-cdp-cli-workflow.yml':
+      await genericCdpCliWorkflow(request, workflowRunId)
+      break
+  }
+
+  return workflowResponse
+}
+
+const handleSnowDeploymentWorkflow = async (request) => {
+  const workflowFile = request.params.workflow
+
+  switch (workflowFile) {
+    case 'infra-dev.yml':
+    case 'deploy.yml':
+      return await deploySnow(request)
+    default:
+      throw Error(`unknown workflow ${workflowFile}`)
+  }
+}
+
+const handleCdpCreateWorkflows = async (request) => {
+  const workflowFile = request.params.workflow
+  const inputs = request.payload.inputs
+  switch (workflowFile) {
+    case 'create_repository.yml':
+      await createRepository(request, inputs)
+      break
+  }
+}
+
+const handleGrafanaWorkflows = async (request) => {
+  const workflowFile = request.params.workflow
+  const inputs = request.payload.inputs
+
+  switch (workflowFile) {
+    case 'promote-advanced-alert.yml':
+      promoteAlertWorkflow(request, inputs)
+      break
+    case 'promote-custom-dashboard.yml':
+      promoteDashboardWorkflow(request, inputs)
+      break
+    default:
+      request.logger.warn(`unknown workflows ${workflowFile}`)
+  }
+}
+
+export { dispatchWorkflow }

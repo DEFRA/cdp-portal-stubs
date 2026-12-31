@@ -1,0 +1,10 @@
+import { sendPlatformStatePayloadForAllEnvs } from '~/src/events/platform-state'
+
+const monoLambdaPlatformState = {
+  handler: async (request, h) => {
+    await sendPlatformStatePayloadForAllEnvs(request.sqs)
+    return h.response('triggered state').code(200)
+  }
+}
+
+export { monoLambdaPlatformState }

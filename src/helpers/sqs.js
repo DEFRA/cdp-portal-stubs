@@ -18,4 +18,4 @@ const sqsPlugin = {
   }
 }
 
-export { sqsPlugin, sqsClient }
+export { sqsPlugin }
