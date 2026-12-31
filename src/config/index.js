@@ -1,5 +1,4 @@
 import convict from 'convict'
-import path from 'path'
 
 const config = convict({
   env: {
@@ -18,11 +17,6 @@ const config = convict({
     doc: 'Api Service Name',
     format: String,
     default: 'cdp-portal-stubs'
-  },
-  root: {
-    doc: 'Project root',
-    format: String,
-    default: path.normalize(path.join(__dirname, '..', '..'))
   },
   appPathPrefix: {
     doc: 'Application url path prefix this is needed only until we have host based routing',
@@ -50,42 +44,6 @@ const config = convict({
     default: 'info',
     env: 'LOG_LEVEL'
   },
-  mongo: {
-    mongoUrl: {
-      doc: 'URL for mongodb',
-      format: String,
-      default: 'mongodb://127.0.0.1:27017/',
-      env: 'MONGO_URI'
-    },
-    databaseName: {
-      doc: 'database for mongodb',
-      format: String,
-      default: 'cdp-portal-stubs',
-      env: 'MONGO_DATABASE'
-    },
-    mongoOptions: {
-      retryWrites: {
-        doc: 'enable mongo write retries',
-        format: Boolean,
-        nullable: true,
-        default: null,
-        env: 'MONGO_RETRY_WRITES'
-      },
-      readPreference: {
-        doc: 'mongo read preference',
-        format: [
-          'primary',
-          'primaryPreferred',
-          'secondary',
-          'secondaryPreferred',
-          'nearest'
-        ],
-        nullable: true,
-        default: null,
-        env: 'MONGO_READ_PREFERENCE'
-      }
-    }
-  },
   githubOrg: {
     doc: 'github org to mock',
     format: 'String',
@@ -103,12 +61,6 @@ const config = convict({
     format: String,
     default: 'http://127.0.0.1:4566',
     env: 'SQS_ENDPOINT'
-  },
-  sqsGithubQueue: {
-    doc: 'URL of sqs queue providing github events',
-    format: String,
-    default: 'http://127.0.0.1:4566/000000000000/github-events',
-    env: 'SQS_GITHUB_QUEUE'
   },
   sqsEcrQueue: {
     doc: 'URL of sqs queue providing github events',
@@ -196,18 +148,6 @@ const config = convict({
     default: 'http://127.0.0.1:4566/000000000000/cdp_workflow_events',
     env: 'SQS_GITHUB_WORKFLOW_EVENTS'
   },
-  sqsGrafanaNotification: {
-    doc: 'The queue hooked up to the test suite topic, would normally go to the lambda',
-    format: String,
-    default: 'http://127.0.0.1:4566/000000000000/cdp_grafana_alerts',
-    env: 'SQS_ALERTS_GRAFANA'
-  },
-  sqsGitHubNotification: {
-    doc: 'The queue hooked up to the test suite topic, would normally go to the lambda',
-    format: String,
-    default: 'http://127.0.0.1:4566/000000000000/cdp-notify-github-events',
-    env: 'SQS_ALERTS_GITHUB'
-  },
   sqsLambdaEvents: {
     doc: 'The queue hooked up to the mono-lambda',
     format: String,
@@ -228,27 +168,6 @@ const config = convict({
         default: 'http://127.0.0.1:4566/000000000000/monolambda',
         env: 'SQS_MONOLAMBDA'
       }
-    },
-    secretsUpdates: {
-      queueIn: {
-        doc: 'A queue that normally receives messages from self service ops',
-        format: String,
-        default:
-          'http://127.0.0.1:4566/000000000000/secret_management_updates_lambda',
-        env: 'SQS_SECRET_UPDATES_LAMBDA'
-      },
-      queueOut: {
-        doc: 'A queue that normally sends messages to cdp portal backend',
-        format: String,
-        default: 'http://127.0.0.1:4566/000000000000/secret_management_updates',
-        env: 'SQS_SECRET_UPDATES'
-      },
-      delay: {
-        doc: 'A delay before processing secrets and respond by a lambda',
-        format: Number,
-        default: '1',
-        env: 'SQS_SECRET_UPDATES_DELAY'
-      }
     }
   },
   sendGitHubWorkflowsOnStartup: {
@@ -256,14 +175,6 @@ const config = convict({
     format: Boolean,
     default: false,
     env: 'SEND_GITHUB_WORKFLOWS_ON_STARTUP'
-  },
-  slack: {
-    queue: {
-      doc: 'Queue attached to the mono-lambda Slack notification topic',
-      format: String,
-      default: 'http://127.0.0.1:4566/000000000000/stub-slack-messages',
-      env: 'SQS_STUB_SLACK_MESSAGES'
-    }
   },
   directDeployments: {
     doc: 'Enable direct deployments via the lambda for specific environments (comma separated)',

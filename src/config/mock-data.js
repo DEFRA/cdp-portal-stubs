@@ -182,13 +182,6 @@ const topicsTestSuite = [
   { topic: { name: 'test' } }
 ]
 
-const topicsPerfTestSuite = [
-  { topic: { name: 'cdp' } },
-  { topic: { name: 'tests' } },
-  { topic: { name: 'test-suite' } },
-  { topic: { name: 'performance' } }
-]
-
 const githubRepos = [
   {
     name: 'cdp-portal-frontend',
@@ -277,6 +270,5 @@ export {
   ecrRepos,
   topicsTestSuite,
   topicsFrontendService,
-  topicsBackendService,
-  topicsPerfTestSuite
+  topicsBackendService
 }

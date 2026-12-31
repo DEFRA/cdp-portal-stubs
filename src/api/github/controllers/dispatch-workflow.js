@@ -3,9 +3,7 @@ import { promoteAlertWorkflow } from '~/src/api/github/controllers/workflows/cdp
 import { promoteDashboardWorkflow } from '~/src/api/github/controllers/workflows/cdp-grafana-svc/promote-custom-dashboard'
 
 import { deploySnow } from '~/src/api/github/controllers/workflows/cdp-deployments-snow/deploy'
-import { createTemplatedRepository } from '~/src/api/github/controllers/workflows/cdp-create-workflows/create-templated-repository'
 import { createRepository } from '~/src/api/github/controllers/workflows/cdp-create-workflows/create-repository'
-import { archiveRepository } from '~/src/api/github/controllers/workflows/cdp-create-workflows/archive-repository'
 import { genericCdpCliWorkflow } from '~/src/api/github/controllers/workflows/cdp-tenant-config/generic-cdp-cli-workflow'
 import { cdpTenantConfigCreation } from '~/src/api/github/controllers/workflows/cdp-tenant-config/create-service'
 
@@ -31,10 +29,6 @@ const dispatchWorkflow = {
         break
       case 'cdp-deployments-snow':
         dispatchResponse = await handleSnowDeploymentWorkflow(request)
-        break
-      case 'cdp-app-deployments':
-      case 'cdp-tf-waf':
-        await handleGenericWorkflows(request)
         break
       default:
         return h
@@ -86,29 +80,10 @@ const handleCdpCreateWorkflows = async (request) => {
   const workflowFile = request.params.workflow
   const inputs = request.payload.inputs
   switch (workflowFile) {
-    case 'create_templated_repository.yml':
-      await createTemplatedRepository(request, inputs)
-      break
     case 'create_repository.yml':
       await createRepository(request, inputs)
       break
-    case 'archive_repository.yml':
-      await archiveRepository(request)
-      break
   }
-}
-
-const handleGenericWorkflows = async (request, baseDelay = 0) => {
-  const org = request.params.org
-  const repo = request.params.repo
-  const workflowFile = request.params.workflow
-  const inputs = request.payload.inputs
-
-  request.logger.info(
-    `Stubbing triggering of workflow ${org}/${repo}/.github/workflows/${workflowFile} with inputs ${JSON.stringify(
-      inputs
-    )}`
-  )
 }
 
 const handleGrafanaWorkflows = async (request) => {

@@ -100,7 +100,6 @@ export const resolvers = {
 
   Organization: {
     login: (org) => org.login,
-    team: (_, { slug }) => ({ slug }),
     teams: (_, { first, after }) => ({
       nodes: teams,
       pageInfo: { hasNextPage: false, endCursor: null }
@@ -109,21 +108,5 @@ export const resolvers = {
       pageInfo: { hasNextPage: false, endCursor: null },
       nodes: githubUsers
     })
-  },
-
-  Team: {
-    repositories: (team, { first, after }) => {
-      const hasNextPage = false
-      const endCursor = null
-
-      const repos = githubRepos
-        .filter((r) => r.team === team.slug)
-        .map(mapGithubRepo)
-
-      return {
-        pageInfo: { hasNextPage, endCursor },
-        nodes: repos
-      }
-    }
   }
 }

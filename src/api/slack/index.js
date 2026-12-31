@@ -9,11 +9,6 @@ export const slackApiGatewayStub = {
           method: 'GET',
           path: '/infra-dev/slack/channels',
           ...getSlackChannelsController
-        },
-        {
-          method: 'GET',
-          path: '/management/slack/channels',
-          ...getSlackChannelsController
         }
       ])
     }

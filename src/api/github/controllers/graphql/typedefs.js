@@ -41,10 +41,6 @@ export const typeDefs = `
   scalar GitObjectID
   scalar Base64String
 
-  type NamedRepository {
-    repo: Repository
-  }
-
   enum SearchType {
     REPOSITORY
   }
@@ -81,7 +77,6 @@ export const typeDefs = `
 
   type Organization {
     login: String!
-    team(slug: String!): Team
     teams(first: Int!, after: String): TeamConnection!
     membersWithRole(first: Int = 100, after: String): UserConnection!
   }
@@ -89,17 +84,11 @@ export const typeDefs = `
   type Team {
     slug: String!
     name: String
-    repositories(first: Int!, after: String): RepositoryConnection
   }
 
   type TeamConnection {
     nodes: [Team]!
     pageInfo: PageInfo!
-  }
-
-  type RepositoryConnection {
-    pageInfo: PageInfo!
-    nodes: [Repository!]!
   }
 
   type PageInfo {

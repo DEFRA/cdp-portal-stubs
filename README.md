@@ -7,8 +7,6 @@ A set of stubs for mocking calls to Github, Aws and Microsoft OIDC for the cdp-p
   - [What it currently provides](#what-it-currently-provides)
   - [Setup](#setup)
 
-    - [MongoDB](#mongodb)
-      - [Start MongoDB](#start-mongodb)
     - [Redis](#redis)
     - [Localstack](#localstack)
       - [Create queues](#create-queues)
@@ -25,22 +23,10 @@ A set of stubs for mocking calls to Github, Aws and Microsoft OIDC for the cdp-p
 
 Mock calls for github apis:
 
-- Get/Set repo content
-- Raise a PR
-- Get Commit history
+- Get repo content
 - Get repo data
 - Trigger workflow
-- Various graphql queries for enabling automerge and listing team data
-
-Raising a PR will also result in a github webhook message being posted to the githubEvents queue, and in some cases a
-workflow complete message.
-Creating a new repository results in a workflow run complete message.
-
-Mocks calls to an ECR repository
-
-- Lists available repositories
-- Gets manifest
-- Gets minimal layers
+- Various graphql queries for listing teams, users and repos, and for committing files
 
 ## Default Data Set
 
@@ -57,16 +43,6 @@ NOT currently persistent across restarts.
 
 ## Setup
 
-### MongoDB
-
-Install [MongoDB](https://www.mongodb.com/docs/manual/tutorial/#installation) on your local machine
-
-#### Start MongoDB
-
-```bash
-sudo mongod --dbpath ~/mongodb-cdp
-```
-
 ### Redis
 
 [https://redis.io/docs/getting-started/installation](https://redis.io/docs/getting-started/installation)
@@ -82,22 +58,16 @@ docker run -d -p 4566:4566 -p 4510-4559:4510-4559 localstack/localstack:latest
 Run this whole block after starting LocalStack. It creates the queues and topics used by the local stubbed portal stack.
 
 ```bash
-awslocal sqs create-queue --queue-name ecr-push-deployments --region eu-west-2
 awslocal sqs create-queue --queue-name ecs-deployments --region eu-west-2
 awslocal sqs create-queue --queue-name ecr-push-events --region eu-west-2
-awslocal sqs create-queue --queue-name github-events --region eu-west-2
 awslocal sqs create-queue --queue-name cdp_workflow_events --region eu-west-2
 awslocal sqs create-queue --queue-name run-test-from-portal
 awslocal sns create-topic --name run-test-topic
 awslocal sns subscribe --topic-arn arn:aws:sns:eu-west-2:000000000000:run-test-topic --protocol sqs --notification-endpoint  arn:aws:sqs:eu-west-2:000000000000:run-test-from-portal
-awslocal sns create-topic --name secret_management
 awslocal sqs create-queue --queue-name secret_management_updates
-awslocal sqs create-queue --queue-name secret_management_updates_lambda
-awslocal sns subscribe --topic-arn arn:aws:sns:eu-west-2:000000000000:secret_management --protocol sqs --notification-endpoint  arn:aws:sqs:eu-west-2:000000000000:secret_management_updates
-awslocal sns subscribe --topic-arn arn:aws:sns:eu-west-2:000000000000:secret_management --protocol sqs --notification-endpoint  arn:aws:sqs:eu-west-2:000000000000:secret_management_updates_lambda
-awslocal sns create-topic --name mono-lambda-local-trigger-topic.fifo --attributes FifoTopic=true,ContentBasedDeduplication=true --region eu-west-2
-awslocal sqs create-queue --queue-name stub-slack-messages --region eu-west-2
-awslocal sns subscribe --topic-arn arn:aws:sns:eu-west-2:000000000000:mono-lambda-local-trigger-topic.fifo --protocol sqs --notification-endpoint arn:aws:sqs:eu-west-2:000000000000:stub-slack-messages --region eu-west-2
+awslocal sns create-topic --name mono-lambda-trigger-topic --region eu-west-2
+awslocal sqs create-queue --queue-name monolambda --region eu-west-2
+awslocal sns subscribe --topic-arn arn:aws:sns:eu-west-2:000000000000:mono-lambda-trigger-topic --protocol sqs --notification-endpoint arn:aws:sqs:eu-west-2:000000000000:monolambda --region eu-west-2
 ```
 
 #### Slack notifications via mono-lambda
@@ -105,34 +75,11 @@ awslocal sns subscribe --topic-arn arn:aws:sns:eu-west-2:000000000000:mono-lambd
 The `cdp-portal-backend` `Stubbed` launch profile publishes Slack notifications to the local mono-lambda SNS topic:
 
 ```bash
-LambdaEvents__TopicArn=arn:aws:sns:eu-west-2:000000000000:mono-lambda-local-trigger-topic.fifo
+LambdaEvents__TopicArn=arn:aws:sns:eu-west-2:000000000000:mono-lambda-trigger-topic
 TenantResourceRequested__SlackChannel=cdp-localhost-slack
 ```
 
-The LocalStack setup above must include these resources:
-
-```bash
-awslocal sns create-topic \
-  --name mono-lambda-local-trigger-topic.fifo \
-  --attributes FifoTopic=true,ContentBasedDeduplication=true \
-  --region eu-west-2
-
-awslocal sqs create-queue \
-  --queue-name stub-slack-messages \
-  --region eu-west-2
-
-awslocal sns subscribe \
-  --topic-arn arn:aws:sns:eu-west-2:000000000000:mono-lambda-local-trigger-topic.fifo \
-  --protocol sqs \
-  --notification-endpoint arn:aws:sqs:eu-west-2:000000000000:stub-slack-messages \
-  --region eu-west-2
-```
-
-`cdp-portal-stubs` listens to `stub-slack-messages` by default:
-
-```bash
-SQS_STUB_SLACK_MESSAGES=http://127.0.0.1:4566/000000000000/stub-slack-messages
-```
+`cdp-portal-stubs` reads that topic through the `monolambda` queue, which the LocalStack setup above creates. Override the queue with `SQS_MONOLAMBDA`.
 
 To check a resource request triggered a Slack notification, clear any old messages, create the resource in the portal, then list captured Slack notifications:
 
@@ -152,13 +99,7 @@ The captured Slack message should contain:
 
 ```json
 {
-  "event_type": "send_slack_notification",
-  "payload": {
-    "team": "platform",
-    "message": {
-      "channel": "cdp-localhost-slack"
-    }
-  }
+  "channel": "cdp-localhost-slack"
 }
 ```
 
@@ -213,7 +154,7 @@ dotnet run --project Defra.Cdp.Backend.Api --launch-profile Stubbed
 The `Stubbed` launch profile is expected to match the LocalStack setup above. In particular, it sets:
 
 ```bash
-LambdaEvents__TopicArn=arn:aws:sns:eu-west-2:000000000000:mono-lambda-local-trigger-topic.fifo
+LambdaEvents__TopicArn=arn:aws:sns:eu-west-2:000000000000:mono-lambda-trigger-topic
 TenantResourceRequested__SlackChannel=cdp-localhost-slack
 ```
 
@@ -291,39 +232,13 @@ curl -H "Content-Type: application/json" -d \
    http://localhost:5094/secrets/register/pending
 ```
 
-Add to queue that simulates the lambda consuming it after a slight delay.
-
-```bash
-awslocal sqs send-message --queue-url \
-  "http://localhost:4566/000000000000/secret_management_updates_lambda" \
-  --region eu-west-2 --message-body \
-  '{"source": "cdp-secret-manager-lambda", "statusCode": 200, "action": "add_secret", "Message": {"action": "add_secret", "name": "cdp-portal-frontend",  "environment": "infra-dev", "secret_key": "SOME_KEY", "secret_value": "Some value"}}'
-```
-
-Or add directly to Portal Backend.
+Then send the response the lambda would send to Portal Backend.
 
 ```bash
 awslocal sqs send-message --queue-url \
   "http://localhost:4566/000000000000/secret_management_updates" \
   --region eu-west-2 --message-body \
   '{"source": "cdp-secret-manager-lambda", "statusCode": 200, "action": "add_secret", "body": {"add_secret": true, "secret": "cdp/services/cdp-portal-frontend",  "environment": "infra-dev", "secret_key": "SOME_KEY" }}'
-```
-
-Or publish to topic that fans out to the queue.
-
-```bash
-awslocal sns publish \
-  --topic-arn "arn:aws:sns:eu-west-2:000000000000:secret_management" \
-  --message '{"action": "add_secret", "name": "cdp-portal-frontend",  "environment": "infra-dev", "secret_key": "SOME_KEY", "secret_value": "Some value"}'
-```
-
-Add `BLOWUP` as value to simulate the lambda throwing exception.
-
-```bash
-awslocal sqs send-message --queue-url \
-  "http://localhost:4566/000000000000/secret_management_updates_lambda" \
-  --region eu-west-2 --message-body \
-  '{"source": "cdp-secret-manager-lambda", "statusCode": 200, "action": "add_secret", "Message": {"action": "add_secret", "name": "cdp-portal-frontend",     "environment": "infra-dev", "secret_key": "SOME_KEY", "secret_value": "BLOWUP"}}'
 ```
 
 #### Sync API Gateway-style endpoints
