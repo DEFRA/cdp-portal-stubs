@@ -3,7 +3,7 @@ const { SQSClient } = require('@aws-sdk/client-sqs')
 
 let sqsClient = null
 
-const sqsPlugin = {
+export const sqsPlugin = {
   name: 'sqs',
   version: '1.0.0',
   register: async function (server) {
@@ -17,5 +17,3 @@ const sqsPlugin = {
     server.decorate('request', 'sqs', sqsClient)
   }
 }
-
-export { sqsPlugin, sqsClient }

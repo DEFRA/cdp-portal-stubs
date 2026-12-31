@@ -1,5 +1,5 @@
 import { config } from '~/src/config'
-import { createServer } from '~/src/api/server'
+import { createServer } from '~/src/server'
 import { createLogger } from '~/src/helpers/logging/logger'
 
 const logger = createLogger()
