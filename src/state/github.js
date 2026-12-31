@@ -39,12 +39,6 @@ const repos = [
     createdAt: '2016-12-05T11:21:25Z'
   },
   {
-    name: 'cdp-user-service',
-    topics: topicsBackendService,
-    team: 'cdp-platform',
-    createdAt: '2016-12-05T11:21:25Z'
-  },
-  {
     name: 'cdp-env-test-suite',
     topics: topicsTestSuite,
     team: 'cdp-platform',

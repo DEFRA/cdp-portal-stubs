@@ -48,6 +48,13 @@ async function sendUndeployMessages(sqs, context) {
   await sendDeploymentEvents(sqs, context, flow)
 }
 
+async function sendReplaceMessages(sqs, previous, next) {
+  if (previous) {
+    await sendUndeployMessages(sqs, previous)
+  }
+  await sendDeploymentMessages(sqs, next)
+}
+
 async function sendDeploymentEvents(sqs, ctx, flow) {
   for (const taskArn of ctx.taskArns) {
     for (const step of flow) {
@@ -68,4 +75,4 @@ async function sendDeploymentEvents(sqs, ctx, flow) {
   }
 }
 
-export { sendDeploymentMessages, sendUndeployMessages }
+export { sendReplaceMessages }

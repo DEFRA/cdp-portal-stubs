@@ -13,10 +13,6 @@ const imageRepos = {
     runMode: 'service',
     tags: ['0.1.0', '0.2.0', '0.3.0']
   },
-  'cdp-user-service': {
-    runMode: 'service',
-    tags: ['0.1.0', '0.2.0', '0.3.0']
-  },
   'cdp-env-test-suite': {
     runMode: 'job',
     tags: ['0.1.0']

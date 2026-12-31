@@ -1,8 +1,5 @@
 import { createLogger } from '~/src/helpers/logging/logger'
-import {
-  sendDeploymentMessages,
-  sendUndeployMessages
-} from '~/src/events/deployment'
+import { sendReplaceMessages } from '~/src/events/deployment'
 import { replaceRunningService } from '~/src/state/aws'
 import { saveDeploymentFile } from '~/src/state/github'
 import { environmentMappings } from '~/src/config/environments'
@@ -60,12 +57,7 @@ async function deploy(sqs, deploymentFile) {
   )
   saveDeploymentFile(environment, service, deploymentFile)
   const previous = replaceRunningService(environment, service, deployment)
-
-  if (previous) {
-    logger.info(`undeploying ${previous.deploymentId} ${service}`)
-    await sendUndeployMessages(sqs, previous)
-  }
-  await sendDeploymentMessages(sqs, deployment)
+  await sendReplaceMessages(sqs, previous, deployment)
 }
 
 function toEcsDeployment({ deploymentId, service, cluster, resources }) {

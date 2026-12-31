@@ -1,7 +1,4 @@
-import {
-  sendDeploymentMessages,
-  sendUndeployMessages
-} from '~/src/events/deployment'
+import { sendReplaceMessages } from '~/src/events/deployment'
 import { replaceRunningService } from '~/src/state/aws'
 import { createLogger } from '~/src/helpers/logging/logger'
 import { environmentMappings } from '~/src/config/environments'
@@ -40,12 +37,7 @@ async function deployViaLambda(sqs, message) {
 
   logger.info(`deploying ${context.deploymentId} ${service} to ${environment}`)
   const previous = replaceRunningService(environment, service, context)
-
-  if (previous) {
-    logger.info(`undeploying ${previous.deploymentId} ${service}`)
-    await sendUndeployMessages(sqs, previous)
-  }
-  await sendDeploymentMessages(sqs, context)
+  await sendReplaceMessages(sqs, previous, context)
 }
 
 export { deployViaLambda }
