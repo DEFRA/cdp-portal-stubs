@@ -7,7 +7,7 @@ const schema = Joi.object({
   dashboard_names: Joi.array().items(Joi.string())
 }).unknown(true)
 
-export async function createGrafanaSnapshotHandler(server, payload) {
+export const createGrafanaSnapshotHandler = async (server, payload) => {
   Joi.assert(payload, schema)
 
   const snapshotUrls = payload.dashboard_names.map((name) => ({

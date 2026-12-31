@@ -1,7 +1,7 @@
 import { msgraphUsers } from '~/src/fakes/microsoft/graph/msgraph-users'
 import { msgraphUser } from '~/src/fakes/microsoft/graph/msgraph-user'
 
-const msGraphStub = {
+export const msGraphStub = {
   plugin: {
     name: 'msGraphStub',
     register: async (server) => {
@@ -20,5 +20,3 @@ const msGraphStub = {
     }
   }
 }
-
-export { msGraphStub }

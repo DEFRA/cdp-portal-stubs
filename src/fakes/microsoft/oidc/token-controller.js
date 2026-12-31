@@ -8,7 +8,7 @@ import {
 } from '~/src/fakes/microsoft/oidc/oidc-crypto'
 import { validateCodeChallenge } from '~/src/fakes/microsoft/oidc/validate-code-challenge'
 
-const tokenController = {
+export const tokenController = {
   handler: (request, h) => {
     const logger = request.logger
 
@@ -126,5 +126,3 @@ function getSessionForRefreshToken(refreshToken) {
     valid: session !== undefined
   }
 }
-
-export { tokenController }

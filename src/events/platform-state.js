@@ -2,7 +2,7 @@ import { SendMessageCommand } from '@aws-sdk/client-sqs'
 import { config } from '~/src/config'
 import { getPlatformState } from '~/src/state/platform'
 
-async function sendPlatformStatePayloadForAllEnvs(sqs) {
+export const sendPlatformStatePayloadForAllEnvs = async (sqs) => {
   return Promise.all(
     Object.keys(getPlatformState()).map((environment) =>
       sendPlatformStatePayload(sqs, environment)
@@ -10,11 +10,11 @@ async function sendPlatformStatePayloadForAllEnvs(sqs) {
   )
 }
 
-function sendPlatformStatePayload(
+export const sendPlatformStatePayload = (
   sqs,
   environment,
   delay = config.get('sqsLambdaEventsDelaySeconds')
-) {
+) => {
   // payload for environment
   const payload = {
     created: new Date().toISOString(),
@@ -49,5 +49,3 @@ function sendPlatformStatePayload(
 
   return sqs.send(new SendMessageCommand(command))
 }
-
-export { sendPlatformStatePayload, sendPlatformStatePayloadForAllEnvs }

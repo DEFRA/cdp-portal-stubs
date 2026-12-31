@@ -74,20 +74,18 @@ const loginUsers = {
   }
 }
 
-function listGithubTeams() {
+export const listGithubTeams = () => {
   return structuredClone(githubTeams)
 }
 
-function listGithubUsers() {
+export const listGithubUsers = () => {
   return structuredClone(githubUsers)
 }
 
-function listMicrosoftUsers() {
+export const listMicrosoftUsers = () => {
   return structuredClone(microsoftUsers)
 }
 
-function listLoginUsers() {
+export const listLoginUsers = () => {
   return structuredClone(loginUsers)
 }
-
-export { listGithubTeams, listGithubUsers, listMicrosoftUsers, listLoginUsers }

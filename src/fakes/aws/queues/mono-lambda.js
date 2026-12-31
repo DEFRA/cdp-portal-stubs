@@ -4,7 +4,7 @@ import { manageShutteringHandler } from '~/src/fakes/aws/mono-lambda/manage-shut
 import { sendSlackNotificationHandler } from '~/src/fakes/aws/mono-lambda/send-slack-notification'
 import { createGrafanaSnapshotHandler } from '~/src/fakes/aws/mono-lambda/create-grafana-snapshot'
 
-function monolambdaListener(server) {
+export const monolambdaListener = (server) => {
   const queueUrl = config.get('lambda.monolambda.queueIn')
 
   server.logger.info(`Listening for monolambda events on ${queueUrl}`)
@@ -73,5 +73,3 @@ function monolambdaListener(server) {
 
   return listener
 }
-
-export { monolambdaListener }

@@ -10,13 +10,13 @@ import { sendResourceRequestPr } from '~/src/events/resource-request'
  * @param {string} runId
  * @param {string|null} branch
  */
-export async function handleTenantCommands(
+export const handleTenantCommands = async (
   request,
   cmd,
   workflowRunId,
   runId = 'stub-run-id',
   branch = null
-) {
+) => {
   if (!branch) return
 
   // TODO: actually update the tenant model with the new resources.

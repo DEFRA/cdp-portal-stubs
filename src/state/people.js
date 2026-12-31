@@ -28,17 +28,17 @@ let teams = [
   }
 ]
 
-function listTeams() {
+export const listTeams = () => {
   return structuredClone(teams)
 }
 
-function addTeam(team) {
+export const addTeam = (team) => {
   if (!teams.some((t) => t.team_id === team.team_id)) {
     teams.push(team)
   }
 }
 
-function updateTeam({ team_id: teamId, ...changes }) {
+export const updateTeam = ({ team_id: teamId, ...changes }) => {
   const team = teams.find((t) => t.team_id === teamId)
 
   if (!team) {
@@ -52,8 +52,6 @@ function updateTeam({ team_id: teamId, ...changes }) {
   }
 }
 
-function removeTeam(teamId) {
+export const removeTeam = (teamId) => {
   teams = teams.filter((t) => t.team_id !== teamId)
 }
-
-export { listTeams, addTeam, updateTeam, removeTeam }

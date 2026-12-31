@@ -24,10 +24,8 @@ const generateConfig = (host) => {
   }
 }
 
-const openIdConfigurationController = {
+export const openIdConfigurationController = {
   handler: (request, h) => {
     return h.response(generateConfig('http://' + request.info.host)).code(200)
   }
 }
-
-export { openIdConfigurationController }

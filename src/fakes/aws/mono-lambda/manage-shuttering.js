@@ -9,7 +9,7 @@ const schema = Joi.object({
   dry_run: Joi.boolean().default(false)
 }).unknown(true)
 
-export async function manageShutteringHandler(server, payload, attr = {}) {
+export const manageShutteringHandler = async (server, payload, attr = {}) => {
   Joi.assert(payload, schema)
 
   const service = payload.service_name

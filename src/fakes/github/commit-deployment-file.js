@@ -9,7 +9,7 @@ import { config } from '~/src/config'
 
 const logger = createLogger()
 
-async function commitDeploymentFile(sqs, input) {
+export const commitDeploymentFile = async (sqs, input) => {
   for (const file of input.fileChanges?.additions) {
     await handleFile(sqs, file)
   }
@@ -108,5 +108,3 @@ const deploymentSchema = Joi.object({
     deploymentEnvironment: Joi.string()
   })
 })
-
-export { commitDeploymentFile }

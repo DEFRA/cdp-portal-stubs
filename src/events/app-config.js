@@ -6,7 +6,7 @@ import { environmentMappings } from '~/src/config/environments'
 import crypto from 'node:crypto'
 import { serviceNames } from '~/src/state/platform'
 
-export async function sendAppConfig(sqs, delay = 1) {
+export const sendAppConfig = async (sqs, delay = 1) => {
   const environments = Object.keys(environmentMappings)
   const versionEventType = 'app-config-version'
   const versionBatch = environments.map((environment) => {

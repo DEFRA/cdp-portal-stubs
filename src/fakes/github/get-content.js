@@ -1,6 +1,6 @@
 import { findDeploymentFile } from '~/src/state/github'
 
-const getContentController = {
+export const getContentController = {
   handler: async (request, h) => {
     const repo = request.params.repo
     const path = decodeURIComponent(request.params.path)
@@ -33,5 +33,3 @@ const lookupContent = (repo, path) => {
       return null
   }
 }
-
-export { getContentController }

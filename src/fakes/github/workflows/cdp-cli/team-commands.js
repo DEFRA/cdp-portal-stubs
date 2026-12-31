@@ -11,7 +11,7 @@ import { sendTeams } from '~/src/events/teams'
  * @param {{}} request
  * @param {{ namespace: string|null, action:string|null, args: {} }} cmd
  */
-export async function handleTeamCommands(request, cmd) {
+export const handleTeamCommands = async (request, cmd) => {
   request.logger.info(`cdp-generic-cli team ${JSON.stringify(cmd)}`)
   const inputs = inputToTeam(cmd.args)
 

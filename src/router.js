@@ -5,7 +5,7 @@ import { githubStub } from '~/src/fakes/github'
 import { msGraphStub } from '~/src/fakes/microsoft/graph'
 import { oidc } from '~/src/fakes/microsoft/oidc'
 
-const router = {
+export const router = {
   plugin: {
     name: 'Router',
     register: async (server) => {
@@ -20,5 +20,3 @@ const router = {
     }
   }
 }
-
-export { router }

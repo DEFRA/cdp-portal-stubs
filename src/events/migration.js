@@ -6,10 +6,10 @@ import { sendToEcsQueue } from '~/src/events/ecs-queue'
  * @param {import('@aws-sdk/client-sqs').SQSClient} sqs
  * @param {{ awsAccount: string, buildId: string, request: { service: string, cdpMigrationId: string } }} migration
  */
-export async function sendMigrationMessages(
+export const sendMigrationMessages = async (
   sqs,
   { awsAccount, buildId, request }
-) {
+) => {
   const { service, cdpMigrationId } = request
 
   await sendToEcsQueue(

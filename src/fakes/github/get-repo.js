@@ -1,7 +1,7 @@
 import { generateRepoData } from '~/src/fakes/github/repo-data'
 import { findRepo } from '~/src/state/github'
 
-const getRepoController = {
+export const getRepoController = {
   handler: async (request, h) => {
     const { org, repo } = request.params
 
@@ -18,5 +18,3 @@ const getRepoController = {
       .code(404)
   }
 }
-
-export { getRepoController }

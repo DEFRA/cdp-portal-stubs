@@ -12,7 +12,7 @@ const steps = [
  * @param {import('@aws-sdk/client-sqs').SQSClient} sqs
  * @param {{ awsAccount: string, zone: string, image: string, version: string, taskArn: string, lambdaId: string, taskId: number }} testRun
  */
-export async function sendTestRunMessages(sqs, testRun) {
+export const sendTestRunMessages = async (sqs, testRun) => {
   for (const { status, desiredStatus, delay, exitCode } of steps) {
     const payload = ecsTestRunEvent(
       testRun.awsAccount,

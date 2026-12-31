@@ -5,7 +5,7 @@ import { graphqlController } from '~/src/fakes/github/graphql'
 import { dispatchWorkflow } from '~/src/fakes/github/dispatch-workflow'
 import { accessTokenController } from '~/src/fakes/github/access-token'
 
-const githubStub = {
+export const githubStub = {
   plugin: {
     name: 'githubStub',
     register: async (server) => {
@@ -44,5 +44,3 @@ const githubStub = {
     }
   }
 }
-
-export { githubStub }

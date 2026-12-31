@@ -3,7 +3,7 @@ import { migrationEventListener } from '~/src/fakes/aws/queues/migrations'
 import { monolambdaListener } from '~/src/fakes/aws/queues/mono-lambda'
 import { testRunEventListener } from '~/src/fakes/aws/queues/test-runs'
 
-const awsQueueListeners = {
+export const awsQueueListeners = {
   plugin: {
     name: 'awsQueueListeners',
     register: function (server) {
@@ -14,5 +14,3 @@ const awsQueueListeners = {
     }
   }
 }
-
-export { awsQueueListeners }

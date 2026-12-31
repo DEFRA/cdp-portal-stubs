@@ -5,7 +5,7 @@ import { sendMigrationMessages } from '~/src/events/migration'
 
 const logger = createLogger()
 
-export async function runMigration(sqs, payload) {
+export const runMigration = async (sqs, payload) => {
   logger.info(payload.Message)
 
   const msg = JSON.parse(payload.Message)

@@ -73,29 +73,29 @@ const playgrounds = {
   }
 }
 
-function listPlaygrounds() {
+export const listPlaygrounds = () => {
   return structuredClone(playgrounds)
 }
 
-function findPlayground(service) {
+export const findPlayground = (service) => {
   return structuredClone(playgrounds[service])
 }
 
-function promoteDashboard(service, uid) {
+export const promoteDashboard = (service, uid) => {
   return update(playgrounds[service]?.dashboards, uid, {
     updated: new Date().toISOString(),
     promoted: true
   })
 }
 
-function unpromoteDashboard(service, uid) {
+export const unpromoteDashboard = (service, uid) => {
   return update(playgrounds[service]?.dashboards, uid, {
     updated: new Date().toISOString(),
     promoted: false
   })
 }
 
-function promoteAlert(service, uid) {
+export const promoteAlert = (service, uid) => {
   return update(playgrounds[service]?.alerts, uid, {
     updated: new Date().toISOString(),
     promoted: true
@@ -105,12 +105,4 @@ function promoteAlert(service, uid) {
 function update(items, uid, changes) {
   const item = items?.find((i) => i.uid === uid)
   return item && structuredClone(Object.assign(item, changes))
-}
-
-export {
-  listPlaygrounds,
-  findPlayground,
-  promoteDashboard,
-  unpromoteDashboard,
-  promoteAlert
 }

@@ -5,7 +5,7 @@ import { sendTestRunMessages } from '~/src/events/test-run'
 
 const logger = createLogger()
 
-async function runTestSuite(sqs, payload) {
+export const runTestSuite = async (sqs, payload) => {
   logger.info(payload.Message)
 
   const msg = JSON.parse(payload.Message)
@@ -24,5 +24,3 @@ async function runTestSuite(sqs, payload) {
     })
   }
 }
-
-export { runTestSuite }

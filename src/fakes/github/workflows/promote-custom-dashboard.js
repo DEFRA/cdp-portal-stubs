@@ -3,7 +3,7 @@ import { addPromotedDashboard, serviceNames } from '~/src/state/platform'
 import { environments } from '~/src/config/environments'
 import { findPlayground, promoteDashboard } from '~/src/state/grafana'
 
-export function promoteDashboardWorkflow(request, inputs) {
+export const promoteDashboardWorkflow = (request, inputs) => {
   const { service_name: service, dashboard_uid: uid } = inputs
 
   if (!findPlayground(service)?.dashboards) {

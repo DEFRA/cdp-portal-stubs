@@ -5,7 +5,7 @@ import {
 
 import { listTeams } from '~/src/state/people'
 
-export async function sendTeams(sqs, delay = 0) {
+export const sendTeams = async (sqs, delay = 0) => {
   const payload = JSON.stringify(
     workflowEvent('teams', {
       teams: listTeams()

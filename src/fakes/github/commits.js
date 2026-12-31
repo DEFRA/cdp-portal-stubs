@@ -1,4 +1,4 @@
-const getRefsController = {
+export const getRefsController = {
   handler: async (request, h) => {
     const ref = {
       object: {
@@ -8,5 +8,3 @@ const getRefsController = {
     return h.response(ref).code(200)
   }
 }
-
-export { getRefsController }

@@ -68,7 +68,7 @@ const deploymentFiles = Object.fromEntries(
   environments.map((environment) => [environment, {}])
 )
 
-function addRepo({ name, team }) {
+export const addRepo = ({ name, team }) => {
   repos.push({
     name,
     topics: [],
@@ -77,20 +77,18 @@ function addRepo({ name, team }) {
   })
 }
 
-function findRepo(name) {
+export const findRepo = (name) => {
   return repos.find((repo) => repo.name === name)
 }
 
-function listRepos() {
+export const listRepos = () => {
   return [...repos]
 }
 
-function saveDeploymentFile(environment, service, file) {
+export const saveDeploymentFile = (environment, service, file) => {
   deploymentFiles[environment][service] = file
 }
 
-function findDeploymentFile(environment, service) {
+export const findDeploymentFile = (environment, service) => {
   return deploymentFiles[environment][service]
 }
-
-export { addRepo, findRepo, listRepos, saveDeploymentFile, findDeploymentFile }

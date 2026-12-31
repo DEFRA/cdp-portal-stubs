@@ -1,6 +1,6 @@
 import { generateCodeChallenge } from '~/src/fakes/microsoft/oidc/oidc-crypto'
 
-function validateCodeChallenge(session, codeVerifier) {
+export const validateCodeChallenge = (session, codeVerifier) => {
   if (
     session.codeChallenge === undefined ||
     session.codeChallenge === '' ||
@@ -43,5 +43,3 @@ function validateCodeChallenge(session, codeVerifier) {
     err: ''
   }
 }
-
-export { validateCodeChallenge }

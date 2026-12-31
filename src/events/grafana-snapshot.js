@@ -1,7 +1,7 @@
 import { SendMessageCommand } from '@aws-sdk/client-sqs'
 import { config } from '~/src/config'
 
-export function sendGrafanaSnapshot(sqs, { requestId, snapshotUrls }) {
+export const sendGrafanaSnapshot = (sqs, { requestId, snapshotUrls }) => {
   return sqs.send(
     new SendMessageCommand({
       QueueUrl: config.get('sqsLambdaEvents'),

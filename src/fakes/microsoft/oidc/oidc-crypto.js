@@ -4,7 +4,7 @@ import { oidcConfig } from '~/src/fakes/microsoft/oidc/oidc-config'
 import jsonwebtoken from 'jsonwebtoken'
 import { jwk2pem } from 'pem-jwk'
 
-function loadKeyPair(pub, priv) {
+export const loadKeyPair = (pub, priv) => {
   const privatePem = crypto.createPrivateKey({
     key: priv,
     format: 'pem',
@@ -36,7 +36,7 @@ function loadKeyPair(pub, priv) {
   }
 }
 
-function generateRandomKeypair() {
+export const generateRandomKeypair = () => {
   const jwk = crypto.generateKeyPairSync('rsa', {
     modulusLength: 2048, // 2048 bits is recommended for RSA keys
     publicKeyEncoding: {
@@ -61,7 +61,7 @@ function generateRandomKeypair() {
   }
 }
 
-function JWKS(keys) {
+export const JWKS = (keys) => {
   const jwks = {
     kty: 'RSA',
     n: Buffer.from(keys.jwk.publicKey.n, 'base64').toString('base64url'),
@@ -76,7 +76,7 @@ function JWKS(keys) {
   }
 }
 
-function generateToken(keys, session, host) {
+export const generateToken = (keys, session, host) => {
   const claim = defaultClaims(session, oidcConfig.ttl, host)
   return jsonwebtoken.sign(claim, keys.pem.privateKey, {
     algorithm: 'RS256',
@@ -84,7 +84,7 @@ function generateToken(keys, session, host) {
   })
 }
 
-function generateIDToken(keys, session, host) {
+export const generateIDToken = (keys, session, host) => {
   const claim = defaultClaims(session, oidcConfig.ttl, host)
   claim.nonce = session.nonce
   return jsonwebtoken.sign(claim, keys.pem.privateKey, {
@@ -93,7 +93,7 @@ function generateIDToken(keys, session, host) {
   })
 }
 
-function generateRefreshToken(keys, session, host) {
+export const generateRefreshToken = (keys, session, host) => {
   const claim = defaultClaims(session, oidcConfig.refreshTtl, host)
   return jsonwebtoken.sign(claim, keys.pem.privateKey, {
     algorithm: 'RS256',
@@ -101,7 +101,7 @@ function generateRefreshToken(keys, session, host) {
   })
 }
 
-function generateCodeChallenge(method, codeVerifier) {
+export const generateCodeChallenge = (method, codeVerifier) => {
   switch (method) {
     case 'plain':
       return codeVerifier
@@ -122,22 +122,11 @@ function keyID(pemPublicKey) {
   return sha256(publicKeyDER)
 }
 
-function sha256(input) {
+export const sha256 = (input) => {
   const sha256 = crypto.createHash('sha256').update(input).digest()
   return sha256
     .toString('base64')
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '')
-}
-
-export {
-  loadKeyPair,
-  generateRandomKeypair,
-  JWKS,
-  generateToken,
-  generateIDToken,
-  generateRefreshToken,
-  generateCodeChallenge,
-  sha256
 }

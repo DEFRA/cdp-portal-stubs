@@ -2,7 +2,7 @@ import { Consumer } from 'sqs-consumer'
 import { runTestSuite } from '~/src/fakes/aws/run-test-suite'
 import { config } from '~/src/config'
 
-function testRunEventListener(server) {
+export const testRunEventListener = (server) => {
   const queueUrl = config.get('sqsTestRunsFromPortal')
 
   server.logger.info(`Listening for test runs events on ${queueUrl}`)
@@ -47,5 +47,3 @@ function testRunEventListener(server) {
 
   return listener
 }
-
-export { testRunEventListener }

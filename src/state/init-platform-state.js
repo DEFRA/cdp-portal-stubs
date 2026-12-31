@@ -212,7 +212,7 @@ const defaultEntities = [
   }
 ]
 
-function initPlatformState() {
+export const initPlatformState = () => {
   for (const entityConfig of defaultEntities) {
     createTenant(entityConfig.name, entityConfig)
 
@@ -246,5 +246,3 @@ function initPlatformState() {
     }
   }
 }
-
-export { initPlatformState }

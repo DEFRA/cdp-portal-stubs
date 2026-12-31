@@ -2,7 +2,7 @@ import { Consumer } from 'sqs-consumer'
 import { deployViaLambda } from '~/src/fakes/aws/deploy'
 import { config } from '~/src/config'
 
-function deploymentEventListener(server) {
+export const deploymentEventListener = (server) => {
   const queueUrl = config.get('sqsDeploymentsFromPortal')
 
   server.logger.info(`Listening for deployment events on ${queueUrl}`)
@@ -48,5 +48,3 @@ function deploymentEventListener(server) {
 
   return listener
 }
-
-export { deploymentEventListener }

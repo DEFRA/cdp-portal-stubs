@@ -1,6 +1,6 @@
 import { listMicrosoftUsers } from '~/src/state/fixed-people'
 
-const msgraphUser = {
+export const msgraphUser = {
   handler: async (request, h) => {
     const id = request.params.id
 
@@ -14,5 +14,3 @@ const msgraphUser = {
     }
   }
 }
-
-export { msgraphUser }

@@ -1,7 +1,7 @@
 import { graphql } from 'graphql/graphql'
 import { githubSchema } from '~/src/fakes/github/graphql/schema'
 
-const graphqlController = {
+export const graphqlController = {
   handler: async (request, h) => {
     request.logger.info(request.payload)
     const { query, variables, operationName } = request.payload
@@ -21,5 +21,3 @@ const graphqlController = {
     return h.response(result).code(200)
   }
 }
-
-export { graphqlController }

@@ -5,7 +5,10 @@ import {
 
 const repository = 'DEFRA/cdp-tenant-config'
 
-export function sendResourceRequestPr(sqs, { runId, workflowRunId, branch }) {
+export const sendResourceRequestPr = (
+  sqs,
+  { runId, workflowRunId, branch }
+) => {
   const prNumber = 99
 
   return send(sqs, 'resource-request-pr', {
@@ -19,7 +22,7 @@ export function sendResourceRequestPr(sqs, { runId, workflowRunId, branch }) {
   })
 }
 
-export function sendResourceRequestFailed(sqs, { runId, workflowRunId }) {
+export const sendResourceRequestFailed = (sqs, { runId, workflowRunId }) => {
   return send(sqs, 'resource-request-failed', {
     runId,
     workflowRunId: String(workflowRunId),

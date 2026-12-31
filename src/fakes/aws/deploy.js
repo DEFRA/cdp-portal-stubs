@@ -12,7 +12,7 @@ const logger = createLogger()
  * @param {string} message - JSON string containing the sns message body
  * @return {Promise<void>}
  */
-async function deployViaLambda(sqs, message) {
+export const deployViaLambda = async (sqs, message) => {
   const deployment = JSON.parse(message)
   const environment = deployment.environment
   const service = deployment.name
@@ -39,5 +39,3 @@ async function deployViaLambda(sqs, message) {
   const previous = replaceRunningService(environment, service, context)
   await sendReplaceMessages(sqs, previous, context)
 }
-
-export { deployViaLambda }

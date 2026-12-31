@@ -5,7 +5,7 @@ import { getPlatformState } from '~/src/state/platform'
 import { listTeams } from '~/src/state/people'
 import { listPlaygrounds } from '~/src/state/grafana'
 
-const dataController = {
+export const dataController = {
   handler: async (request, h) => {
     const data = {
       github: listRepos(),
@@ -20,5 +20,3 @@ const dataController = {
     return h.response(data).code(200)
   }
 }
-
-export { dataController }

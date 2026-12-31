@@ -48,7 +48,7 @@ async function sendUndeployMessages(sqs, context) {
   await sendDeploymentEvents(sqs, context, flow)
 }
 
-async function sendReplaceMessages(sqs, previous, next) {
+export const sendReplaceMessages = async (sqs, previous, next) => {
   if (previous) {
     await sendUndeployMessages(sqs, previous)
   }
@@ -74,5 +74,3 @@ async function sendDeploymentEvents(sqs, ctx, flow) {
     }
   }
 }
-
-export { sendReplaceMessages }

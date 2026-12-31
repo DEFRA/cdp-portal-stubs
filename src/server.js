@@ -9,7 +9,7 @@ import { awsQueueListeners } from '~/src/fakes/aws/queues'
 import { sendOnStartupPlugin } from '~/src/events/send-on-startup'
 import { initPlatformState } from '~/src/state/init-platform-state'
 
-async function createServer() {
+export const createServer = async () => {
   const server = hapi.server({
     port: config.get('port'),
     routes: {
@@ -38,5 +38,3 @@ async function createServer() {
 
   return server
 }
-
-export { createServer }

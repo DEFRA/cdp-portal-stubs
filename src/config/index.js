@@ -1,6 +1,6 @@
 import convict from 'convict'
 
-const config = convict({
+export const config = convict({
   env: {
     doc: 'The application environment.',
     format: ['production', 'development', 'test'],
@@ -192,5 +192,3 @@ const config = convict({
 })
 
 config.validate({ allowed: 'strict' })
-
-export { config }

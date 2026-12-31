@@ -17,7 +17,7 @@ const findUser = (term) =>
     )
   })
 
-const msgraphUsers = {
+export const msgraphUsers = {
   handler: async (request, h) => {
     const searchTerm = extractSearchTerm(request.query.$search)
     const users = findUser(searchTerm)
@@ -34,5 +34,3 @@ const msgraphUsers = {
     return h.response(payload).code(200)
   }
 }
-
-export { msgraphUsers }

@@ -2,7 +2,7 @@ import { Consumer } from 'sqs-consumer'
 import { runMigration } from '~/src/fakes/aws/run-migration'
 import { config } from '~/src/config'
 
-export function migrationEventListener(server) {
+export const migrationEventListener = (server) => {
   const queueUrl = config.get('sqsMigrationsFromPortal')
 
   server.logger.info(`Listening for migration events on ${queueUrl}`)

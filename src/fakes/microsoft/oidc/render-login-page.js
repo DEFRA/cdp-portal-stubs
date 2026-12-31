@@ -5,7 +5,7 @@ const userToLink = ([key, user], query) => {
   return `<li><a id='${key}' href='${oidcBasePath}/authorize${query}&user=${key}'>${user.username}</a> - <i>${user.id}</i></li>`
 }
 
-const renderLoginPage = (url, h) => {
+export const renderLoginPage = (url, h) => {
   const queryParams = new URL(url).search
   const page = `
         <head><title>CDP-Portal-Stubs - Login Stub</title></head>
@@ -26,5 +26,3 @@ const renderLoginPage = (url, h) => {
         `
   return h.response(page).header('content-type', 'text/html').code(200)
 }
-
-export { renderLoginPage }

@@ -14,11 +14,11 @@ const platformState = {
   management: {}
 }
 
-function getPlatformState() {
+export const getPlatformState = () => {
   return structuredClone(platformState)
 }
 
-function serviceNames(env) {
+export const serviceNames = (env) => {
   return Object.keys(platformState[env])
 }
 
@@ -27,7 +27,7 @@ function serviceNames(env) {
  * @param {string} name
  * @param {{ redis_enabled: boolean, mongo_enabled: boolean, team: string, service_code: string, type: string, subtype: string }} config
  */
-function createTenant(name, config) {
+export const createTenant = (name, config) => {
   for (const env of Object.keys(platformState)) {
     if (platformState[env][name]) {
       logger.warn(`Service ${name} already exists in ${env}`)
@@ -50,7 +50,7 @@ function createTenant(name, config) {
  * @param {string} name
  * @param {UrlConfig} urlConfig
  */
-function addUrl(name, urlConfig) {
+export const addUrl = (name, urlConfig) => {
   const { env } = urlConfig
 
   if (!platformState[env][name]) {
@@ -79,7 +79,7 @@ function addUrl(name, urlConfig) {
  * @param {string[]} envs
  * @param {{ name: string, fifo_queue: string, content_based_deduplication, subscriptions: string[] }} config
  */
-function addQueue(name, envs, config) {
+export const addQueue = (name, envs, config) => {
   for (const env of envs) {
     if (!platformState[env][name]) {
       logger.warn(`Service not found ${name} in ${env}`)
@@ -114,7 +114,7 @@ function addQueue(name, envs, config) {
  * @param {string[]} envs
  * @param {{ name: string, fifo_topic: string, content_based_deduplication, subscribers: { queue_name: string, queue_owner: string }[] }} config
  */
-function addTopic(name, envs, config) {
+export const addTopic = (name, envs, config) => {
   for (const env of envs) {
     if (!platformState[env][name]) {
       logger.warn(`Service not found ${name} in ${env}`)
@@ -142,7 +142,7 @@ function addTopic(name, envs, config) {
  * @param {string[]} envs
  * @param {{ name: string, versioning?: string }} config
  */
-function addBucket(name, envs, config) {
+export const addBucket = (name, envs, config) => {
   for (const env of envs) {
     if (!platformState[env][name]) {
       logger.warn(`Service not found ${name} in ${env}`)
@@ -168,7 +168,7 @@ function addBucket(name, envs, config) {
  * @param {string} name
  * @param {string[]} envs
  */
-function addSqlDatabase(name, envs) {
+export const addSqlDatabase = (name, envs) => {
   for (const env of envs) {
     if (!platformState[env][name]) {
       logger.warn(`Service not found ${name} in ${env}`)
@@ -351,7 +351,7 @@ function createECR(name) {
  * @param {string} url
  * @param {boolean} shutterState
  */
-function changeShutterState(env, name, url, shutterState) {
+export const changeShutterState = (env, name, url, shutterState) => {
   if (!platformState[env][name]) {
     throw new Error(`Service not found ${name} in ${env}`)
   }
@@ -371,7 +371,7 @@ function changeShutterState(env, name, url, shutterState) {
  * @param {string} name
  * @param {string} dashboardUid
  */
-function addPromotedDashboard(env, name, dashboardUid) {
+export const addPromotedDashboard = (env, name, dashboardUid) => {
   const { tenant } = platformState[env][name]
   const idx = tenant.metrics.findIndex((m) => m.uid === dashboardUid)
 
@@ -386,17 +386,4 @@ function addPromotedDashboard(env, name, dashboardUid) {
       version: 1
     })
   }
-}
-
-export {
-  getPlatformState,
-  serviceNames,
-  createTenant,
-  addQueue,
-  addUrl,
-  addTopic,
-  addBucket,
-  addSqlDatabase,
-  changeShutterState,
-  addPromotedDashboard
 }

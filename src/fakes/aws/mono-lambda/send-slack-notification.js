@@ -9,7 +9,7 @@ const schema = Joi.object({
   })
 }).unknown(true)
 
-export async function sendSlackNotificationHandler(server, payload) {
+export const sendSlackNotificationHandler = async (server, payload) => {
   Joi.assert(payload, schema)
 
   server.logger.info(

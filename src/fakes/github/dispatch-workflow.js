@@ -7,7 +7,7 @@ import { createRepository } from '~/src/fakes/github/workflows/create-repository
 import { genericCdpCliWorkflow } from '~/src/fakes/github/workflows/generic-cdp-cli-workflow'
 import { createService } from '~/src/fakes/github/workflows/create-service'
 
-const dispatchWorkflow = {
+export const dispatchWorkflow = {
   handler: async (request, h) => {
     const workflowRepo = request.params.repo
 
@@ -101,5 +101,3 @@ const handleGrafanaWorkflows = async (request) => {
       request.logger.warn(`unknown workflows ${workflowFile}`)
   }
 }
-
-export { dispatchWorkflow }

@@ -31,40 +31,32 @@ const runningServices = Object.fromEntries(
   environments.map((environment) => [environment, {}])
 )
 
-function addImageRepo(name, tags) {
+export const addImageRepo = (name, tags) => {
   if (imageRepos[name] === undefined) {
     imageRepos[name] = { tags: [...tags] }
   }
 }
 
-function addImageTag(name, tag, runMode) {
+export const addImageTag = (name, tag, runMode) => {
   if (imageRepos[name] === undefined) {
     imageRepos[name] = { runMode, tags: [] }
   }
   imageRepos[name].tags.push(tag)
 }
 
-function imageTags(name) {
+export const imageTags = (name) => {
   return [...imageRepos[name].tags]
 }
 
-function listImageRepos() {
+export const listImageRepos = () => {
   return structuredClone(imageRepos)
 }
 
 /**
  * @return {Object|undefined} the deployment that was running before
  */
-function replaceRunningService(environment, service, deployment) {
+export const replaceRunningService = (environment, service, deployment) => {
   const previous = runningServices[environment][service]
   runningServices[environment][service] = deployment
   return previous
-}
-
-export {
-  addImageRepo,
-  addImageTag,
-  imageTags,
-  listImageRepos,
-  replaceRunningService
 }

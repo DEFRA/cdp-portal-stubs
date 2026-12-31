@@ -1,6 +1,6 @@
 import { findPlayground, promoteAlert } from '~/src/state/grafana'
 
-export function promoteAlertWorkflow(request, inputs) {
+export const promoteAlertWorkflow = (request, inputs) => {
   const { service_name: service, alert_uid: uid } = inputs
 
   if (!service) {

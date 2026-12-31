@@ -6,7 +6,7 @@ import {
 } from '~/src/fakes/aws/api-gateway/secrets'
 import { getSlackChannelsController } from '~/src/fakes/aws/api-gateway/slack-channels'
 
-const awsApiGatewayStub = {
+export const awsApiGatewayStub = {
   plugin: {
     name: 'awsApiGatewayStub',
     register: async (server) => {
@@ -40,5 +40,3 @@ const awsApiGatewayStub = {
     }
   }
 }
-
-export { awsApiGatewayStub }

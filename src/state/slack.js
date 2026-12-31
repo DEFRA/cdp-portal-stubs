@@ -1,15 +1,13 @@
 let messages = []
 
-function addSlackMessage(message) {
+export const addSlackMessage = (message) => {
   messages.push(message)
 }
 
-function listSlackMessages() {
+export const listSlackMessages = () => {
   return structuredClone(messages)
 }
 
-function clearSlackMessages() {
+export const clearSlackMessages = () => {
   messages = []
 }
-
-export { addSlackMessage, listSlackMessages, clearSlackMessages }

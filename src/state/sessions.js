@@ -5,7 +5,7 @@ const logger = createLogger()
 
 const sessions = {}
 
-function newSession(scope, nonce, user, challenge, challengeMethod) {
+export const newSession = (scope, nonce, user, challenge, challengeMethod) => {
   const id = crypto.randomUUID()
 
   sessions[id] = {
@@ -23,16 +23,14 @@ function newSession(scope, nonce, user, challenge, challengeMethod) {
   return sessions[id]
 }
 
-function findSession(id) {
+export const findSession = (id) => {
   return sessions[id]
 }
 
-function grantSession(id) {
+export const grantSession = (id) => {
   sessions[id].granted = true
 }
 
-function listSessions() {
+export const listSessions = () => {
   return structuredClone(sessions)
 }
-
-export { newSession, findSession, grantSession, listSessions }

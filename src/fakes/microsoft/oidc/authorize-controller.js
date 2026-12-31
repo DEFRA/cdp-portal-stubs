@@ -5,7 +5,7 @@ import { newSession } from '~/src/state/sessions'
 import { renderLoginPage } from '~/src/fakes/microsoft/oidc/render-login-page'
 import { config } from '~/src/config'
 
-const authorizeController = {
+export const authorizeController = {
   handler: (request, h) => {
     // a bit of a hack, but basically if the user param hasn't been set
     // show a 'login' page where they can select which fake user they want
@@ -88,5 +88,3 @@ const authorizeController = {
     return h.redirect(location.toString())
   }
 }
-
-export { authorizeController }

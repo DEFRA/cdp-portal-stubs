@@ -6,7 +6,7 @@ import { getSlackMessages, resetSlack } from '~/src/fakes/admin/slack-admin'
 import { monoLambdaPlatformState } from '~/src/fakes/admin/mono-lambda-platform-state'
 import { updatePlaygroundDashboard } from '~/src/fakes/admin/grafana-controller'
 
-const adminStub = {
+export const adminStub = {
   plugin: {
     name: 'adminStub',
     register: async (server) => {
@@ -58,5 +58,3 @@ const adminStub = {
     }
   }
 }
-
-export { adminStub }

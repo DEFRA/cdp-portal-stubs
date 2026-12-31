@@ -1,6 +1,6 @@
 import { addRepo } from '~/src/state/github'
 
-export async function createRepository(request, inputs) {
+export const createRepository = async (request, inputs) => {
   const repositoryName = inputs.repositoryName
 
   if (!repositoryName) {

@@ -1,6 +1,6 @@
 import { oidcConfig } from '~/src/fakes/microsoft/oidc/oidc-config'
 
-function defaultClaims(session, ttl, host) {
+export const defaultClaims = (session, ttl, host) => {
   const now = Math.floor(Date.now() / 1000)
   return {
     aud: [oidcConfig.clientId], // Audience
@@ -24,5 +24,3 @@ function defaultClaims(session, ttl, host) {
     scp: 'cdp.user'
   }
 }
-
-export { defaultClaims }

@@ -6,20 +6,20 @@ import crypto from 'node:crypto'
 
 const logger = createLogger()
 
-export async function sendAllImagePushes(sqs) {
+export const sendAllImagePushes = async (sqs) => {
   for (const repo of Object.keys(listImageRepos())) {
     await sendImagePushes(sqs, repo, 1) // delay to allow stubs to start before PBE gets messages
   }
 }
 
-export async function sendImagePushes(sqs, repo, delay = 1) {
+export const sendImagePushes = async (sqs, repo, delay = 1) => {
   for (const tag of imageTags(repo)) {
     const resp = await sendImagePush(sqs, repo, tag, delay)
     logger.info(resp)
   }
 }
 
-export async function sendImagePush(sqs, repo, tag, delay = 0) {
+export const sendImagePush = async (sqs, repo, tag, delay = 0) => {
   return sqs.send(
     new SendMessageCommand({
       QueueUrl: config.get('sqsEcrQueue'),

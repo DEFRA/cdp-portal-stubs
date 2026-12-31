@@ -11,7 +11,7 @@ const initialImageTags = ['0.1.0', '0.2.0', '0.3.0']
  * Fakes create-service.yml in cdp-tenant-config
  * @param {{ payload: { inputs: { service: string, config: string, template_repo: string } } }} request
  */
-export async function createService(request) {
+export const createService = async (request) => {
   const { inputs } = request.payload
   const { service } = inputs
   const tenantConfig = JSON.parse(inputs.config)

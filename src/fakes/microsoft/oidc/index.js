@@ -11,7 +11,7 @@ import { userInfoController } from '~/src/fakes/microsoft/oidc/user-info-control
 import { config } from '~/src/config'
 import { logoutController } from '~/src/fakes/microsoft/oidc/logout-controller'
 
-const oidc = {
+export const oidc = {
   plugin: {
     name: 'oidc',
     register: async (server) => {
@@ -67,5 +67,3 @@ const oidc = {
     }
   }
 }
-
-export { oidc }
